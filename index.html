@@ -438,22 +438,249 @@
       width: min(100%, 508px);
     }
     #film {
+      background: linear-gradient(
+        180deg,
+        #041021bc,
+        transparent 28%,
+        transparent 56%,
+        #030b1dd4 91%,
+        #050f24f5
+      );
+      text-shadow: 0 2px 9px #03203a66;
+      font-variant-numeric: tabular-nums;
+      color: #fff9e8;
+      --dial: clamp(102px, 19vh, 157px);
+    }
+    #mission,
+    #console {
+      position: absolute;
+      left: var(--left);
+      right: var(--right);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #mission {
+      top: var(--top);
+      align-items: start;
+    }
+    #mission small,
+    #track small,
+    #console em,
+    .meter label {
+      display: block;
+      color: var(--aqua);
+      font-size: clamp(10px, 1.35vh, 14px);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-style: normal;
+    }
+    #mission h2 {
+      font-size: clamp(20px, 3.1vh, 36px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 5px 0;
+    }
+    #timer {
+      text-align: right;
+    }
+    #timer strong {
+      font-size: clamp(17px, 2.85vh, 30px);
+      line-height: 1;
+      letter-spacing: 0.015em;
+    }
+    #timer small {
+      margin-top: 5px;
+      color: #f1f5fe;
+      font-size: clamp(9px, 1.05vh, 12px);
+      letter-spacing: 0.11em;
+    }
+    #console {
+      bottom: var(--bt);
+      max-width: 1100px;
+      margin: auto;
+      gap: 10px;
+    }
+    .meter {
+      width: var(--dial);
+      height: calc(0.89 * var(--dial));
+      position: relative;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      flex: none;
+    }
+    .meter svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke-width: 4;
+      stroke: #e6f8ff42;
+      stroke-linecap: round;
+    }
+    .meter path + path {
+      stroke: var(--gold);
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+    }
+    .meter:last-child path + path {
+      stroke: var(--aqua);
+    }
+    .meter strong {
+      font-size: calc(0.22 * var(--dial));
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+    .meter strong.wide {
+      font-size: calc(0.169 * var(--dial));
+    }
+    .meter label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+    #console em {
+      font-size: clamp(10px, 1.25vh, 14px);
+      letter-spacing: 0.1em;
+      color: white;
+    }
+    #console .meter label {
+      color: white;
+      letter-spacing: 0.12em;
+    }
+    #console .meter em {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: calc(0.13 * var(--dial));
+      color: #e8effd;
+    }
+    #track {
+      text-align: center;
+      flex: 1;
+      max-width: 43%;
+      padding: 0 5px;
+    }
+    #reading {
+      font-size: clamp(22px, 3.6vh, 36px);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+    .rail {
+      height: 3px;
+      background: #a6b5d366;
+      position: relative;
+      margin: 15px 3px 9px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      background: linear-gradient(#08172c60, transparent 45%, #08172c99);
-      text-shadow: 0 3px 18px #091d36;
+      justify-content: space-between;
     }
-    #film b {
-      font-size: clamp(44px, 7vw, 85px);
-      letter-spacing: -0.04em;
+    .rail b {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f3f5f7;
     }
-    #film span {
-      font-size: 17px;
+    #filled {
+      position: absolute;
+      left: 0;
+      height: 3px;
+      background: var(--gold);
     }
-    #film small {
-      color: white;
+    #filled:after {
+      content: '';
+      width: 11px;
+      height: 11px;
+      background: #ffdc76;
+      display: block;
+      border-radius: 50%;
+      top: -4px;
+      right: -6px;
+      position: absolute;
+      box-shadow: 0 0 10px #ffcc43;
+      z-index: 2;
+    }
+    .ends {
+      display: flex;
+      justify-content: space-between;
+    }
+    #brake {
+      position: absolute;
+      bottom: calc(var(--bt) + var(--dial) + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: auto;
+      touch-action: none;
+      white-space: nowrap;
+      text-shadow: none;
+    }
+    #brake:active {
+      background: var(--aqua);
+    }
+    @media (orientation: portrait) {
+      #film {
+        --dial: clamp(86px, 25vw, 140px);
+      }
+      #mission h2 {
+        font-size: clamp(16px, 4.6vw, 25px);
+        max-width: 47vw;
+      }
+      #timer strong {
+        font-size: clamp(15px, 4vw, 21px);
+      }
+      #mission small,
+      #track small,
+      #console em,
+      .meter label {
+        font-size: clamp(8px, 2.45vw, 13px);
+        letter-spacing: 0.1em;
+      }
+      #console {
+        gap: 5px;
+        bottom: calc(var(--bt) + 8px);
+      }
+      #track {
+        padding: 0;
+        max-width: none;
+      }
+      #reading {
+        font-size: clamp(15px, 4.35vw, 28px);
+      }
+      #brake {
+        bottom: calc(var(--bt) + var(--dial) + 30px);
+      }
+    }
+    @media (max-height: 490px) and (orientation: landscape) {
+      #film {
+        --dial: clamp(76px, 23vh, 108px);
+      }
+      #mission h2 {
+        font-size: 18px;
+      }
+      #reading {
+        font-size: 19px;
+      }
+      #console em,
+      #mission small,
+      #console small,
+      .meter label {
+        font-size: 9px;
+      }
+      #console {
+        bottom: max(10px, env(safe-area-inset-bottom));
+      }
+      #brake {
+        min-height: 42px;
+        font-size: 15px;
+        bottom: calc(var(--bt) + var(--dial) + 2px);
+      }
+      .rail {
+        margin: 9px 3px 7px;
+      }
     }
     #visor {
       border-radius: 10%;
@@ -1337,14 +1564,14 @@ function hills(g, kind) {
           tube(g, 0x153951, x * 0.61 + R() * 5, 0, z * 0.61 + R() * 6, 1 + R(), 6 + R() * 8, 0, 5);
     }
 }
-function pier(g) {
+function pier(g, parked = true) {
   hills(g, 'earth');
   box(g, 0x296683, 0, -3, 0, 230, 0.2, 230);
   let R = randseed(14);
   for (let i = 0; i < 310; i++)
     box(g, 0xffce93, R() * 75 - 37, -2.88, R() * 70 - 35, R() * 3, 0.02, 0.08);
   tube(g, steel, 0, -2, -7, 10, 3.96, 1, 16);
-  launchVehicle(g, 0, -7);
+  if (parked) launchVehicle(g, 0, -7);
   for (let i = 0; i < 18; i++) {
     let z = -2 + i * 1.4;
     box(g, i % 2 ? 0x7087a6 : 0x8698b1, 0, -0.2, z, 5.8, 0.39, 1.37);
@@ -1699,7 +1926,7 @@ function world(k) {
   stage = k;
   skyball = prop = planet = token = null;
   const inside = k === 'cabin',
-    e = k === 'dock' || inside,
+    e = k === 'dock' || k === 'ascent' || inside,
     m = dest === 'Mars';
   skyMap(e ? 'earth' : m ? 'mars' : 'moon');
   scene.fog = new T.FogExp2(e ? 0xffb695 : m ? 0xf99068 : 0x8078b4, inside ? 0.003 : e ? 0.015 : 0.011);
@@ -1709,7 +1936,8 @@ function world(k) {
   scene.add(sun);
   deck = group(scene);
   ark = group(scene);
-  if (k === 'dock') pier(deck);
+  if (k === 'ascent') pier(deck, false);
+  else if (k === 'dock') pier(deck);
   else if (inside) {
     cabin(deck);
     hills(ark, 'earth');
@@ -1720,6 +1948,372 @@ function world(k) {
   pal = makePal();
   marker = starGem();
   marker.visible = false;
+}
+
+// Starling flight director. Animation seconds are separate from the simulated mission clock.
+let flight,
+  lastHeight = 850;
+const ease = (a, b, x) => {
+  const u = clamp((x - a) / (b - a), 0, 1);
+  return u * u * (3 - 2 * u);
+};
+const travelSeconds = () => (dest === 'Mars' ? 203 * 86400 : 72 * 3600);
+const routeLength = () => (dest === 'Mars' ? 471000000 : 384400);
+const countUnits = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+function missionTime(t) {
+  let n = Math.floor(Math.abs(t)),
+    days = Math.floor(n / 86400);
+  let hhmmss = [Math.floor(n / 3600) % 24, Math.floor(n / 60) % 60, n % 60]
+    .map((n) => String(n).padStart(2, '0'))
+    .join(':');
+  return 'T' + (t < 0 ? '−' : '+') + (days ? days + 'd ' : '') + hhmmss;
+}
+function dial(id, name) {
+  return (
+    '<div class="meter"><svg viewBox="0 0 124 110"><path d="M16 91 A55 55 0 1 1 108 91" pathLength="100"/><path id="' +
+    id +
+    'Arc" d="M16 91 A55 55 0 1 1 108 91" pathLength="100"/></svg><div><strong id="' +
+    id +
+    'Value"></strong><em id="' +
+    id +
+    'Unit"></em></div><label>' +
+    name +
+    '</label></div>'
+  );
+}
+function instruments(type) {
+  lastHeight = 850;
+  lastBeep = null;
+  $('film').className = type;
+  $('film').innerHTML =
+    '<div id="mission"><div><small>STARLING &nbsp; / &nbsp; ' +
+    (type === 'home' ? 'EARTH' : dest.toUpperCase()) +
+    '</small><h2 id="phase"></h2></div><div id="timer"><strong id="met"></strong><small>SIMULATED FLIGHT</small></div></div>' +
+    '<div id="console">' +
+    dial('speed', type === 'land' ? 'Descent rate' : 'Speed') +
+    '<div id="track"><small id="axis"></small><strong id="reading"></strong><div class="rail"><i id="filled"></i><b></b><b></b><b></b><b></b><b></b></div><div class="ends"><em id="port"></em><em id="arrival"></em></div></div>' +
+    dial('height', type === 'land' ? 'Altitude' : '<span id="heightLabel">Altitude</span>') +
+    '</div>' +
+    (type === 'land' ? '<button class="primary" id="brake">Hold to brake</button>' : '');
+}
+function updateDisplay(
+  phase,
+  seconds,
+  speed,
+  alt,
+  progress,
+  speedUnits = 'km/h',
+  units = 'km',
+  distance = 0,
+  cruise = false,
+) {
+  const landed = filmType === 'land',
+    homeward = filmType === 'home';
+  const writing = (id, value) => {
+    const node = $(id);
+    if (node.textContent !== value) node.textContent = value;
+  };
+  writing('phase', phase);
+  writing('met', missionTime(seconds));
+  $('speedValue').classList.toggle('wide', speed >= 99999.5);
+  writing('speedValue', countUnits.format(speed));
+  writing('speedUnit', speedUnits);
+  writing('heightValue', alt < 10 && alt > 0 ? alt.toFixed(1) : countUnits.format(alt));
+  writing('heightUnit', units);
+  if (!landed) writing('heightLabel', cruise ? 'Trip' : 'Altitude');
+  $('speedArc').style.strokeDashoffset =
+    100 - 100 * clamp(speed / (landed ? 220 : cruise && dest === 'Mars' ? 135000 : 40000), 0, 1);
+  $('heightArc').style.strokeDashoffset =
+    100 - 100 * clamp(alt / (landed ? 850 : cruise ? 100 : 400), 0, 1);
+  writing('axis', landed ? 'Landing' : cruise ? 'Route remaining' : 'Downrange');
+  writing(
+    'reading',
+    landed
+      ? progress > 0.96
+        ? 'Landed'
+        : Math.round(progress * 100) + '%'
+      : (distance > 0 && distance < 1 ? distance.toFixed(2) : countUnits.format(distance)) + ' km',
+  );
+  $('filled').style.width = progress * 100 + '%';
+  writing('port', landed ? 'Approach' : homeward ? dest : cruise ? 'Orbit' : 'Pad');
+  writing('arrival', landed ? 'Surface' : homeward ? 'Earth' : cruise ? dest : 'Orbit');
+}
+// Timing, altitude, surface distance, speed and simulated seconds for a fictional ascent.
+const ascentTable = [
+  [0, 0, 0, 0, 0],
+  [0.9, 0.09, 0.01, 165, 5],
+  [2, 0.68, 0.11, 553, 12],
+  [3.6, 5, 1, 1490, 28],
+  [5, 15, 6, 2950, 52],
+  [6.7, 42, 26, 5620, 93],
+  [8.3, 85, 105, 9670, 147],
+  [9.8, 154, 291, 14950, 213],
+  [11.1, 271, 760, 21850, 304],
+  [12, 390, 1730, 27750, 445],
+];
+function telemetry(t) {
+  let i = 1;
+  while (i < ascentTable.length - 1 && ascentTable[i][0] < t) i++;
+  const a = ascentTable[i - 1],
+    b = ascentTable[i],
+    u = clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+  return a.map((v, j) => mix(v, b[j], u));
+}
+function lightTrail(parent) {
+  const jets = group(parent);
+  for (let i of [-1, 0, 1]) {
+    const mount = group(jets, i * 3.85, 0, 0);
+    mount.scale.setScalar(i ? 0.39 : 1);
+    for (let [r, l, col, z] of [
+      [2.63, 13, 0xff782e, 0],
+      [1.88, 10, 0xffd44b, 0.84],
+      [1.27, 7, 0xfff9d8, 1.55],
+    ]) {
+      const jet = tube(mount, col, 0, -l * 0.48, z, r, l, 0.015, 9, false);
+      jet.rotation.z = Math.PI;
+    }
+  }
+  batch(jets);
+  return jets;
+}
+function craft() {
+  const pivot = group(scene),
+    hull = launchVehicle(pivot, 0, 0);
+  hull.position.y = -11.5;
+  batch(hull);
+  const flames = lightTrail(pivot);
+  flames.position.y = -11.5;
+  const glow = new T.PointLight(0xff914d, 0, 32);
+  glow.position.y = -13;
+  pivot.add(glow);
+  return { pivot, flames, glow };
+}
+function spaceView() {
+  scene.fog = null;
+  skyMap('space');
+  const ship = craft();
+  ship.flames.visible = true;
+  flight = { ...ship, space: true };
+  return flight;
+}
+function prepareFlight() {
+  world('ascent');
+  pal.visible = false;
+  marker.visible = false;
+  let R = randseed(712);
+  flight = { ...craft(), smoke: [], clouds: group(scene), trail: [], stars: group(scene) };
+  scene.background = new T.Color(0x050b21);
+  skyball.material.transparent = true;
+  const dust = group(scene);
+  for (let i = 0; i < 62; i++) {
+    const a = R() * tau,
+      r = 2 + R() * 4;
+    let o = part(dust, rock, [0xffecd5, 0xffd29d, 0xd6cbd0, 0xf9ddd2][i % 4], 0, 0, 0, 1, 1, 1);
+    flight.smoke.push({ o, x: Math.cos(a), z: Math.sin(a), r, age: R() * 0.9 });
+  }
+  for (let i = 0; i < 25; i++) {
+    let x = (R() - 0.5) * 105,
+      y = 33 + R() * 110,
+      z = -20 - R() * 31;
+    for (let j = 0; j < 5; j++)
+      part(
+        flight.clouds,
+        rock,
+        j % 2 ? 0xfff2da : 0xfdd7ca,
+        x + 8 * j,
+        y + R() * 3,
+        z,
+        6 + R() * 6,
+        1 + R() * 3,
+        4,
+      );
+  }
+  batch(flight.clouds);
+  for (let i = 0; i < 440; i++)
+    orb(
+      flight.stars,
+      0xfffce5,
+      R() * 310 - 155,
+      R() * 200 - 60,
+      -106 - R() * 34,
+      0.075 + R() * 0.14,
+      0.13,
+      0.13,
+      false,
+    );
+  batch(flight.stars);
+  for (let i = 0; i < 27; i++) {
+    let o = part(scene, rock, i % 2 ? 0xffb347 : 0xffefd1, 0, 0, 0, 1, 1, 1, false);
+    flight.trail.push({ o, x: R() - 0.5, z: R() - 0.5 });
+  }
+  flightShot(0);
+}
+function prepCam(eye, focus) {
+  cam.position.copy(eye);
+  cam.lookAt(focus);
+  cam.updateMatrixWorld();
+  cam.projectionMatrix.elements[8] = cam.projectionMatrix.elements[9] = 0;
+  skyball.position.copy(eye);
+}
+function flightShot(t) {
+  const u = t - 3;
+  if (u >= 12) {
+    if (!flight.space) {
+      world('cabin');
+      deck.visible = ark.visible = pal.visible = false;
+      spaceView();
+      flight.source = globe('earth', 0, -99, -65, 90);
+      flight.destination = globe(dest.toLowerCase(), 20, 10, -65, 3);
+      ding();
+      hum(0.055);
+    }
+    return transferShot((u - 12) / 10, false);
+  }
+  const { pivot, flames, smoke, clouds, trail, glow, stars } = flight;
+  const [, alt, distance, speed, sec] = telemetry(u);
+  let phase =
+    u < 0
+      ? 'Ignition in ' + Math.ceil(-u)
+      : u < 1.85
+        ? 'Liftoff'
+        : u < 4
+          ? 'Tower clear'
+          : u < 6.4
+            ? 'Climbing'
+            : u < 8.8
+              ? 'Upper atmosphere'
+              : 'Orbit insertion';
+  if (u < 0 && Math.ceil(-u) !== lastBeep) {
+    lastBeep = Math.ceil(-u);
+    note(530, 0.32, 0.18);
+  }
+  updateDisplay(
+    phase,
+    u < 0 ? -Math.ceil(-u) : sec,
+    speed,
+    alt,
+    u / 12 < 0 ? 0 : u / 12,
+    'km/h',
+    'km',
+    distance,
+  );
+  const up = Math.max(0, u),
+    power = ease(-0.75, 0.44, u),
+    bend = ease(4, 11, u),
+    dark = ease(5.4, 10.4, u);
+  hum(0.04 + power * (1.2 - 0.99 * dark));
+  let elevation = 11.5 + up * up * 2.32,
+    slide = Math.max(up - 4, 0) ** 2 * 1.24;
+  pivot.position.set(slide, elevation, -7);
+  pivot.rotation.z = -0.79 * bend;
+  pivot.rotation.y = 0.045 * up;
+  const flicker = 0.96 + 0.06 * Math.sin(87 * t);
+  flames.visible = power > 0;
+  flames.scale.y = power * flicker;
+  glow.intensity = power * 520 * flicker;
+  for (let a of smoke) {
+    let time = clamp((u + 0.85 - a.age) * 0.64, 0, 3),
+      r = time * a.r * 0.72;
+    a.o.visible = time > 0 && u < 5;
+    a.o.position.set(a.x * (time * 8 + 3), r * 0.33, -7 + a.z * (time * 6 + 3));
+    a.o.scale.set(r * 1.6, r, r * 1.3);
+  }
+  for (let [i, a] of trail.entries()) {
+    let s = (i / 27 + up * 0.72) % 1,
+      long = 9 + s * (12 + up * 3),
+      r = (1 - s) * (0.08 + 0.32 * power);
+    a.o.visible = u > 0.7;
+    a.o.scale.set(r, r * 2, r);
+    a.o.position.set(
+      slide - long * Math.sin(0.79 * bend) + a.x * 7,
+      elevation - 10 - long * Math.cos(0.79 * bend),
+      -7 + a.z * 6,
+    );
+  }
+  skyball.material.opacity = 1 - dark;
+  scene.fog.density = 0.008 * (1 - dark);
+  clouds.visible = up < 9;
+  const angle = -0.52 + 0.077 * t,
+    focus = V(slide, elevation + 1, -7);
+  const dist = (portrait ? 32 : 42) + 5 * Math.cos(0.52 * t) + ease(6, 11, u) * 16;
+  let eye = V(Math.sin(angle) * dist, 4 + ease(-2, 3, u) * 5, Math.cos(angle) * dist).add(
+    V(slide, elevation - 11.5, -7),
+  );
+  eye.y -= ease(3, 9, u) * 16;
+  eye.x -= bend * 13;
+  // Let the vehicle outrun the camera, then dissolve the last pinprick into the star field.
+  const pull = ease(8.4, 11.9, u);
+  eye.addScaledVector(V(-0.65, -0.72, 0.47), pull * 106);
+  focus.y -= portrait ? ease(1, 7, u) * 3.4 : 2.8 + ease(-1, 3, u) * 2.2;
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+    eye.x += Math.sin(t * 67) * 0.09 * power * (1 - dark);
+  pivot.scale.setScalar(1 - ease(9.85, 11.69, u) * 0.9999);
+  for (let a of trail) a.o.visible = a.o.visible && u < 10.35;
+  stars.position.copy(eye);
+  stars.visible = dark > 0.22;
+  prepCam(eye, focus);
+}
+function prepareReturn() {
+  planet.visible = false;
+  deck.visible = ark.visible = pal.visible = false;
+  spaceView();
+  flight.source = globe(dest.toLowerCase(), 0, -99, -65, 90);
+  flight.destination = globe('earth', 20, 10, -65, 3);
+  transferShot(0, true);
+}
+function transferShot(f, home) {
+  const { source, destination, pivot, flames } = flight;
+  let departure = ease(0, 0.38, f),
+    arrival = ease(0.45, 1, f),
+    journey = ease(0.13, 0.99, f);
+  const seconds = mix(home ? 0 : 445, travelSeconds(), journey);
+  const peak = dest === 'Mars' ? 125000 : 39750;
+  const speed = mix(
+    mix(home ? 0 : 27750, peak, ease(0, 0.2, f)),
+    dest === 'Mars' ? 19700 : 6100,
+    ease(0.39, 1, f),
+  );
+  const remaining = routeLength() * (1 - journey);
+  updateDisplay(
+    f < 0.14
+      ? home
+        ? 'Leaving ' + dest
+        : 'Orbit reached'
+      : f < 0.32
+        ? 'Departure burn'
+        : f < 0.79
+          ? 'In transit'
+          : home
+            ? 'Earth approach'
+            : dest + ' approach',
+    seconds,
+    speed,
+    journey * 100,
+    journey,
+    'km/h',
+    '%',
+    remaining,
+    true,
+  );
+  const dx = portrait ? 1 : 1.55;
+  source.position.set(-27 * dx - 91 * departure, -94 - departure * 51, -75);
+  source.rotation.z = -0.19 + 0.18 * f;
+  destination.position.set(dx * (24 - arrival * 13), 12 - arrival * 8, -65);
+  destination.scale.setScalar(2.25 + arrival * 31);
+  destination.rotation.y = f * 0.66;
+  pivot.position.set(mix(-6, 1, f) * dx, 6 + Math.sin(f * Math.PI) * 2, -6);
+  pivot.rotation.set(0.07, 0.23, -1.16 + 0.47 * arrival);
+  pivot.scale.setScalar((portrait ? 0.53 : 0.8) * (1 - 0.66 * arrival));
+  flames.scale.y = 0.35 + 0.45 * (1 - departure) + 0.04 * Math.sin(f * 301);
+  prepCam(V(0, 6, 29), V(0, 5, -9));
+}
+function enterOrbit() {
+  flight.source.visible = flight.pivot.visible = false;
+  planet = flight.destination;
+  planet.position.set(0, 6, -74);
+  planet.scale.setScalar(15);
+  deck.visible = true;
+  flight = null;
 }
 
 const places = [
@@ -2150,7 +2744,7 @@ $('panel').onclick = (e) => {
     start(true);
     dismiss();
     dest = other;
-    cinema('launch', 7, orbit);
+    cinema('launch', 25, orbit);
     return;
   }
   dismiss();
@@ -2162,7 +2756,7 @@ $('panel').onclick = (e) => {
   }
   if (a === 'Mars' || a === 'Moon') {
     dest = a;
-    cinema('launch', 7, orbit);
+    cinema('launch', 25, orbit);
     return;
   }
   if (a === 'begin') {
@@ -2310,7 +2904,7 @@ function next() {
       skyMap('space');
       ark.visible = false;
       planet = globe('earth', 0, 5, -61, 13);
-      cinema('home', 6, end);
+      cinema('home', 9, end);
       break;
     default:
       sites.push(site);
@@ -2426,23 +3020,17 @@ function cinema(type, secs, finish) {
   marker.visible = false;
   sync();
   aimTime = 0;
-  $('film').innerHTML =
-    '<small></small><b></b><span></span>' +
-    (type === 'land'
-      ? '<button class="primary" id="brake" style="position:absolute;bottom:var(--bt);pointer-events:auto;touch-action:none">Hold to brake</button>'
-      : '');
+  instruments(type);
+  if (type === 'launch') prepareFlight();
+  if (type === 'home') prepareReturn();
   if (type === 'land') {
     spawn(0, -10);
-    planet.visible = true;
     let b = $('brake');
     b.onpointerdown = (e) => {
       b.setPointerCapture(e.pointerId);
       engine = true;
     };
     b.onpointerup = b.onpointercancel = () => (engine = false);
-  } else if (type === 'launch') spawn(0, -10);
-  else {
-    planet.position.y = 8;
   }
   hum(0.1);
   filmDone.duration = secs;
@@ -2451,50 +3039,30 @@ let lastBeep = null;
 function movie(dt) {
   filmTime += dt;
   let t = filmTime,
-    f = clamp(t / filmDone.duration, 0, 1),
-    film = $('film'),
-    a = film.children[0],
-    b = film.children[1],
-    l = film.children[2];
-  if (filmType === 'launch') {
-    let n = Math.ceil(3 - t);
-    a.innerText = 'Starling  /  ' + dest;
-    if (n > 0) {
-      if (n !== lastBeep) note(510, 0.47);
-      lastBeep = n;
-      b.innerText = n;
-      l.innerText = 'Launch countdown';
-    } else {
-      if (ark.visible) {
-        let up = t - 3;
-        ark.position.y = -up * up * 22;
-        hum(0.76);
-        if (up > 1.64) {
-          ark.visible = false;
-          skyMap('space');
-          scene.fog = null;
-          planet = globe(dest === 'Mars' ? 'mars' : 'moon', 0, 6, -74, 13);
-        }
-      }
-      b.innerText = t < 4.6 ? 'Liftoff!' : 'In orbit';
-      l.innerText = t < 4.6 ? 'Engines firing' : 'Release your harness';
-      tilt = 0.12;
-      pos.x = Math.sin(t * 84) * 0.025;
-      pos.y = 1.7 + Math.sin(t * 43) * 0.031;
-    }
-  } else if (filmType === 'land') {
+    f = clamp(t / filmDone.duration, 0, 1);
+  if (filmType === 'launch') flightShot(t);
+  else if (filmType === 'home') transferShot(f, true);
+  else {
     let braking = engine || keys[' '];
     flown += dt * (braking ? 1 : 0);
-    a.innerText = 'Descent  /  ' + dest;
-    b.innerText = Math.ceil(850 * (1 - f) ** (1.68 + flown * 0.1)) + ' m';
-    l.innerText =
-      f > 0.9
+    let height = 850 * (1 - f) ** (1.68 + flown * 0.1);
+    let rate = Math.max(0, (lastHeight - height) / Math.max(0.001, dt));
+    lastHeight = height;
+    updateDisplay(
+      f > 0.96
         ? 'Touchdown'
         : braking
-          ? 'Braking'
+          ? 'Engine braking'
           : f > 0.68
-            ? 'Kip is assisting'
-            : 'Approaching the surface';
+            ? 'Kip assisting'
+            : 'Final descent',
+      travelSeconds() + t,
+      rate,
+      height,
+      f,
+      'm/s',
+      'm',
+    );
     if (f < 0.62) {
       planet.scale.setScalar(13 + f * f * 128);
       planet.position.y = 5 - f * 14;
@@ -2534,22 +3102,17 @@ function movie(dt) {
     }
     hum(braking ? 0.51 : 0.15);
     $('brake').innerText = braking ? 'Braking…' : 'Hold to brake';
-  } else {
-    a.innerText = 'Return flight';
-    planet.scale.setScalar(12 + f ** 2 * 51);
-    planet.rotation.y += dt * 0.27;
-    hum(0.25);
-    b.innerText = f < 0.46 ? 'Leaving ' + dest : 'Earth ahead';
-    l.innerText = 'All three discoveries aboard';
   }
-  let whiteout =
+  $('flash').style.opacity =
     filmType === 'land'
       ? Math.max(0, 1 - Math.abs(f - 0.62) * 12, (f - 0.94) / 0.06)
-      : filmType === 'launch'
-        ? Math.max(0, 1 - Math.abs(t - 4.64) * 2)
-        : Math.max(0, (f - 0.87) / 0.13);
-  $('flash').style.opacity = whiteout;
+      : Math.max(0, (f - 0.96) / 0.04);
   if (f >= 1) {
+    if (filmType === 'launch') enterOrbit();
+    if (filmType === 'home') {
+      world('cabin');
+      flight = null;
+    }
     $('flash').style.opacity = 0;
     hum(0);
     mode = 'walk';
@@ -2769,6 +3332,10 @@ function move(dt) {
   if (near && jump < 0.25) arrive();
 }
 function paint() {
+  if (mode === 'film' && filmType !== 'land') {
+    gpu.render(scene, cam);
+    return;
+  }
   if (mode === 'title') return;
   let walking = mode === 'walk',
     p = cam.position;
@@ -2839,7 +3406,7 @@ function paint() {
 let prev = 0;
 function frame(ms) {
   requestAnimationFrame(frame);
-  let dt = clamp((ms - prev) * 0.001, 0, 0.065);
+  let dt = clamp((ms - prev) * 0.001, 0, mode === 'film' ? 0.24 : 0.065);
   prev = ms;
   if (mode === 'title' || document.hidden) return;
   clock += dt;

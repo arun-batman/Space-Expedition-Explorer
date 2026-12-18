@@ -12,6 +12,8 @@ Take a first-person flight to the Moon or Mars. Kip can guide your walk, or you 
 - Pause to open the journal. Progress is saved in this browser when storage is available.
 
 Starling is fictional. The game compresses travel time, gravity transitions, distance and scale for exploration.
+ 
+The exterior camera tracks liftoff and the climb to orbit. The gauges show simulated values for this fictional rocket. The Moon route uses the [average Earth–Moon distance](https://science.nasa.gov/moon/by-the-numbers/). The Mars route takes its length and duration from [Perseverance’s flight](https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/mission/). See also NASA’s [guide to orbital flight](https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/).
 
 ## Source and development
 
@@ -26,6 +28,7 @@ The [source ZIP](./Space-Expedition-Explorer.zip) includes the individual files.
 | screen.html | Responsive interface and accessibility labels |
 | vista.js | Title illustration, guide portrait and icons |
 | models.js | Procedural 3D environments and objects |
+| flight.js | Launch camera, orbital flight and instruments |
 | play.js | Game loop, input, journal, audio and mission flow |
 | refs.js | NASA sources for the 13 entries |
 | trip_test.py | UI playthrough for each route |
