@@ -1,19 +1,33 @@
-# Space Expedition
+# Space Expedition · Starling
 
-Walk aboard, choose the Moon or Mars, float in space and bring your crew home. Pico points out 34 places to explore. Open a patch to reread its card and follow its NASA link.
+[Play the game](https://arun-batman.github.io/Space-Expedition-Explorer/)
 
-This separate edition adapts [Space Expedition](https://github.com/arun-batman/Space-Expedition) with first-approach cards, science revisions, NASA references and a standalone build. The ship is fictional. Travel times, braking and distances between landmarks are compressed for play.
+Take a first-person flight to the Moon or Mars. Kip can guide your walk, or you can take over and explore. Collect three sparks in free fall, brake on descent, suit up and visit three landmarks on each world. Both trips together fill a 13-entry field journal. Every discovery links to NASA.
 
-## Play
+## Controls
 
-Open index.html in a WebGL 2 browser. For GitHub Pages, serve the root of main. The game is self-contained. NASA links require internet access.
+- Phone or tablet — drag on the left to move and on the right to look. Tap the gold star or the button at the bottom to follow the route. Start moving to take over.
+- Computer — use WASD or the arrow keys, drag to look, E to follow and Space to jump or brake.
+- In free fall, look up or down while moving to change height. On the surface, visit the landmarks in any order.
+- Pause to open the journal. Progress is saved in this browser when storage is available.
 
-On a phone, drag on the left to move and on the right to look. Tap a marker label to walk over. On a computer, walk with WASD or arrow keys and drag to look. E interacts and Space jumps on the surface. Sound starts after the first tap. Use the pause menu for narration.
+Starling is fictional. The game compresses travel time, gravity transitions, distance and scale for exploration.
 
-## Build and test
+## Source and development
 
-Run npm ci and npm run build. This creates site/game.js and embeds it, the fonts and styles into index.html. Card text and NASA links are in src/content.js and src/sources.js.
+This edition has its own interface, illustrations, 3D models, sound and gameplay code. It uses Three.js r160 and Outfit. The two font notices for Lexend and Unbounded are from the previous edition. Starling uses neither font.
 
-For the automated trips, install Python Playwright and Chromium, serve this directory with python3 -m http.server 8124 and run python3 tests/trip.py moon and python3 tests/trip.py mars in another terminal. Set CHROME to use a local Chromium executable. Tests tap controls and advance the game clock between decisions. They check for all 18 shared patches, eight surface patches and a return home.
+The root index.html contains the full game, including the font and renderer. GitHub Pages serves this file. Open it in a browser with WebGL 2. No backend or package manager is required.
 
-Three.js and font licenses are included.
+The [source ZIP](./Space-Expedition-Explorer.zip) includes the individual files. Extract it and run `python3 build.py` to rebuild index.html.
+
+| File | Purpose |
+| --- | --- |
+| screen.html | Responsive interface and accessibility labels |
+| vista.js | Title illustration, guide portrait and icons |
+| models.js | Procedural 3D environments and objects |
+| play.js | Game loop, input, journal, audio and mission flow |
+| refs.js | NASA sources for the 13 entries |
+| trip_test.py | UI playthrough for each route |
+
+To run the browser tests, install Python Playwright and its Chromium browser, then run `python3 trip_test.py Moon` and `python3 trip_test.py Mars`. Pass the published URL as the second argument to test a deployment.
