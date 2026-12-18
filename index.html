@@ -2925,9 +2925,11 @@ function spark() {
   helpTime = clock + 5;
   $('help').innerText = 'Look up or down as you move to float';
 }
+// The terrain must stay below the entire cabin hull, including the seams between floor panels.
+const groundAtTouchdown = -1.4;
 function landed() {
   flying = false;
-  ark.position.y = 0;
+  ark.position.y = groundAtTouchdown;
   tell(flown > 1.25 ? 'Soft landing · Nice braking!' : 'Touchdown · Kip assisted');
   spawn(0, -9, Math.PI);
   goal('suit', 'Suit bay', 'Put on a spacesuit', 3.16, 1.75, 10, 0.55, 9);
@@ -3090,7 +3092,7 @@ function movie(dt) {
         }
         batch(ark);
       }
-      ark.position.y = -48 * ((1 - f) / 0.38) ** (1.5 + 0.09 * flown);
+      ark.position.y = groundAtTouchdown - 48 * ((1 - f) / 0.38) ** (1.5 + 0.09 * flown);
       tilt = -0.12;
     }
     hum(braking ? 0.51 : 0.15);
