@@ -886,6 +886,110 @@
         width: 34px;
       }
     }
+    #ride {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      --size: clamp(51px, 14vw, 74px);
+    }
+    #ride button {
+      pointer-events: auto;
+      background: #091936cf;
+      border: 1px solid #c2edff66;
+      border-radius: 18px;
+      height: 44px;
+      font-size: 14px;
+      padding: 0 14px;
+      touch-action: none;
+    }
+    #meterRide,
+    #toolsRide,
+    #steer,
+    #pedals,
+    #driveHint {
+      display: flex;
+      position: absolute;
+      align-items: center;
+      gap: 8px;
+    }
+    #meterRide {
+      left: var(--left);
+      top: var(--top);
+      border-radius: 18px;
+      background: #081932db;
+      padding: 9px 16px;
+      line-height: 1.22;
+    }
+    #route {
+      color: var(--aqua);
+      font-size: 13px;
+    }
+    #velocity {
+      font-size: 21px;
+    }
+    #bearing {
+      color: var(--gold);
+      font-size: 29px;
+    }
+    #toolsRide {
+      left: var(--left);
+      top: calc(var(--top) + 74px);
+    }
+    #steer,
+    #pedals {
+      bottom: var(--bt);
+    }
+    #steer {
+      left: var(--left);
+    }
+    #pedals {
+      right: var(--right);
+    }
+    #ride [data-pedal] {
+      font-size: 36px;
+      height: var(--size);
+      width: var(--size);
+      padding: 0;
+    }
+    #ride [data-pedal='go'] {
+      color: var(--ink);
+      background: var(--gold);
+      font-size: 19px;
+    }
+    #ride [data-pedal='brake'] {
+      color: #fff;
+      background: #ac453b;
+      font-size: 13px;
+    }
+    #ride .pressed,
+    #ride button:active {
+      box-shadow: 0 0 0 3px var(--aqua);
+      transform: scale(0.93);
+    }
+    #driveHint {
+      bottom: calc(var(--bt) + var(--size) + 14px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #081932da;
+      border-radius: 22px;
+      padding: 10px 15px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    @media (orientation: landscape) {
+      #driveHint {
+        bottom: var(--bt);
+        font-size: 12px;
+      }
+      #ride {
+        --size: clamp(46px, 15vh, 75px);
+      }
+    }
+    @media (orientation: landscape) and (max-width: 640px) {
+      #driveHint {
+        bottom: calc(var(--bt) + var(--size) + 6px);
+      }
+    }
   </style>
   <body>
     <canvas id="sky"></canvas><canvas id="view" hidden></canvas>
@@ -905,6 +1009,27 @@
       <button id="right" aria-label="Look around"></button>
       <div id="help" class="glass" hidden></div>
       <button id="action" class="primary"></button>
+    </div>
+    <div id="ride" hidden>
+      <div id="meterRide">
+        <b id="bearing">↑</b>
+        <div>
+          <div id="route"></div>
+          <strong id="velocity"></strong>
+        </div>
+      </div>
+      <div id="toolsRide">
+        <button id="exitRide">Park &amp; exit</button><button id="viewRide">Driver view</button>
+      </div>
+      <div id="driveHint"></div>
+      <div id="steer">
+        <button data-pedal="left" aria-label="Steer left">‹</button
+        ><button data-pedal="right" aria-label="Steer right">›</button>
+      </div>
+      <div id="pedals">
+        <button data-pedal="reverse" aria-label="Reverse">R</button
+        ><button data-pedal="brake">Brake</button><button data-pedal="go">GO</button>
+      </div>
     </div>
     <nav>
       <button id="logBtn" aria-label="Field journal"></button
@@ -1800,9 +1925,20 @@ function landmark(g, k) {
       box(g, bone, 0.71, 1.43, d * 0.44, 0.14, 1, 0.72).rotation.z = -0.21;
     }
     box(g, steel, -1.4, 1.28, 0, 0.67, 0.74, 1.55);
-    tube(g, night, -1.36, 1.94, 0, 0.048, 1.65);
-    tube(g, bone, -1.36, 2.6, 0, 0.18, 0.4, 3, 14).rotation.z = 0.88;
+    tube(g, night, -1.36, 1.94, 0.71, 0.048, 1.65);
+    tube(g, bone, -1.36, 2.6, 0.71, 0.18, 0.4, 3, 14).rotation.z = 0.88;
     box(g, bone, 1.4, 1.3, 0, 0.67, 0.8, 1.42);
+    box(g, night, 1.75, 1.28, 0, 0.06, 0.52, 1.25);
+    for (let i of [-1, 1]) {
+      box(g, red, 1.8, 1.32, 0.47 * i, 0.05, 0.22, 0.2, false);
+      box(g, steel, 1.77, 1.18, 0.83 * i, 0.09, 0.58, 0.08);
+    }
+    for (let i = -2; i <= 2; i++) box(g, mint, 1.79, 1.28, 0.12 * i, 0.04, 0.15, 0.045, false);
+    box(g, night, -1.04, 1.41, -0.32, 0.12, 0.34, 0.83);
+    for (let i = 0; i < 6; i++)
+      box(g, i > 3 ? amber : mint, -0.966, 1.39, -0.61 + i * 0.1, 0.04, 0.09 + i * 0.022, 0.061, false);
+    box(g, night, -0.68, 1.32, -0.44, 0.11, 0.52, 0.1);
+    box(g, amber, -0.68, 1.59, -0.44, 0.13, 0.09, 0.52);
   } else if (k === 'river') {
     let R = randseed(172);
     for (let i = 0; i < 76; i++) {
@@ -1877,6 +2013,14 @@ function surface(g, m) {
     ).rotation.y = rnd() * 5;
   }
   for (let [i, [x, z]] of places.entries()) {
+    if (!m && i === 2) {
+      rover = group(scene);
+      landmark(rover, 'buggy');
+      shadow(rover, 0, 0, 2.18, 1.41, 0x424766);
+      batch(rover);
+      parkRover();
+      continue;
+    }
     let a = group(g, x, 0, z);
     shadow(g, x + 0.66, z + 0.22, 2.35, 1.34, m ? 0x813828 : 0x424766);
     landmark(a, (m ? marsKeys : moonKeys)[i]);
@@ -2527,6 +2671,7 @@ function sync() {
   show('view', !home);
   show('sky', home);
   show('hud', go);
+  show('ride', mode === 'drive');
   show('pause', go);
   show('logBtn', home && !modal);
   show('sound', !film && !modal);
@@ -2595,6 +2740,7 @@ function entry(k, label) {
       stamp(k) +
       '</div>' +
       cardBody(k) +
+      (k === 'buggy' ? button('Drive buggy', 'drive') : '') +
       button(label),
   );
 }
@@ -2749,6 +2895,7 @@ $('panel').onclick = (e) => {
   }
   dismiss();
   if (a === 'close') return;
+  if (a === 'drive') return driveBuggy();
   if (a === 'explore') {
     guided = follow = false;
     pos.z = 6;
@@ -2858,7 +3005,15 @@ function start(quick = false) {
       '<button class="entry" style="justify-content:center" data-go="manual">I’ll walk on my own</button>',
   );
 }
-$('start').onclick = () => start();
+$('start').onclick = () => {
+  if (!quickRide) return start();
+  start(true);
+  if (!gpu || modal === 'error') return;
+  dismiss();
+  dest = 'Moon';
+  world('field');
+  driveBuggy(true);
+};
 function next() {
   switch (step) {
     case 'board':
@@ -3197,13 +3352,20 @@ canvas.onpointerup = canvas.onpointercancel = (e) => {
 window.addEventListener('keydown', (e) => {
   let k = e.key.toLowerCase();
   if (e.repeat) return;
-  if (k === 'escape') {
+  if (k === 'escape' && mode !== 'drive') {
     if (modal === 'pause' || modal === 'journal') dismiss();
     else if (!modal && mode === 'walk') pause();
     return;
   }
   if (modal) return;
   if (mode === 'film' && k === ' ') {
+    keys[k] = true;
+    e.preventDefault();
+    return;
+  }
+  if (mode === 'drive') {
+    if (k === 'escape') $('exitRide').click();
+    if (k === 'c') $('viewRide').click();
     keys[k] = true;
     e.preventDefault();
     return;
@@ -3418,6 +3580,11 @@ function frame(ms) {
   prev = ms;
   if (mode === 'title' || document.hidden) return;
   clock += dt;
+  if (mode === 'drive') {
+    advanceRide(dt);
+    paintRide();
+    return;
+  }
   if (mode === 'film') movie(dt);
   else if (!modal) {
     // Keep guided travel at walking pace on slower devices without skipping collisions.
@@ -3446,6 +3613,185 @@ function frame(ms) {
 }
 sync();
 requestAnimationFrame(frame);
+
+// A short loop around the landing site. Each ride returns the loaner to its parking spot.
+let rover,
+  ride,
+  quickRide = location.hash === '#buggy';
+const road = [
+  [14, -9],
+  [-1, -10],
+  [-17, -16],
+  [-14, 7],
+  [2, 2],
+  [14, 0],
+];
+const held = new Map();
+const pedals = [...document.querySelectorAll('[data-pedal]')];
+function releasePedals() {
+  held.clear();
+  pedals.forEach((b) => b.classList.remove('pressed'));
+}
+for (let b of pedals) {
+  b.onpointerdown = (e) => {
+    b.setPointerCapture(e.pointerId);
+    held.set(e.pointerId, b.dataset.pedal);
+    b.classList.add('pressed');
+  };
+  b.onlostpointercapture =
+    b.onpointercancel =
+    b.onpointerup =
+      (e) => {
+        held.delete(e.pointerId);
+        b.classList.remove('pressed');
+      };
+}
+function parkRover() {
+  rover.position.set(14, 0, 0);
+  rover.rotation.set(0, -0.47, 0);
+}
+function driveBuggy(quick = false) {
+  const gate = group(scene);
+  const driver = group(rover, 0.27, 1.11, -0.44);
+  box(driver, bone, 0, 0.34, 0, 0.53, 0.69, 0.58);
+  orb(driver, white, 0, 0.97, 0, 0.413, 0.415, 0.39);
+  orb(driver, night, -0.16, 0.96, 0, 0.33, 0.312, 0.364);
+  orb(driver, amber, -0.23, 0.98, 0, 0.3, 0.252, 0.334);
+  for (let side of [-1, 1]) {
+    orb(driver, red, 0, 0.96, 0.38 * side, 0.147, 0.148, 0.06);
+    box(driver, bone, -0.46, 0.46, 0.29 * side, 0.77, 0.2, 0.21).rotation.z = 0.08;
+    orb(driver, night, -0.86, 0.46, 0.26 * side, 0.135);
+  }
+  box(driver, mint, 0.394, 0.98, 0, 0.045, 0.083, 0.21, false);
+  for (let side of [-1, 1]) {
+    box(gate, amber, side * 2.9, 1.75, 0, 0.16, 3.5, 0.16, false);
+    tube(gate, night, side * 2.9, 0.28, 0, 0.4, 0.56, 0.62);
+    for (let i = 0; i < 3; i++) box(gate, mint, side * 2.9, 0.9 + i * 0.72, 0, 0.2, 0.25, 0.2, false);
+  }
+  box(gate, amber, 0, 3.5, 0, 5.95, 0.18, 0.18, false);
+  const star = starGem();
+  gate.add(star);
+  star.position.set(0, 2.7, 0);
+  ride = { driver, quick, gate, star, course: 0, speed: 0, yaw: 0, first: false, turn: 0, travel: 0 };
+  mode = 'drive';
+  clearMotion();
+  releasePedals();
+  pal.visible = marker.visible = false;
+  rover.position.set(14, 0, 0);
+  $('exitRide').textContent = quick ? 'Finish' : 'Park & exit';
+  $('viewRide').textContent = 'Driver view';
+  $('driveHint').textContent = 'Hold GO and steer through the gold gates';
+  show('driveHint');
+  sync();
+  setGate();
+  paintRide();
+}
+function setGate() {
+  let i = ride.course;
+  if (i === road.length) {
+    ride.gate.visible = false;
+    ding();
+    $('driveHint').textContent = 'Lap complete! Keep exploring or park.';
+    show('driveHint');
+    return;
+  }
+  let [x, z] = road[i],
+    [px, pz] = road[(i + road.length - 1) % road.length];
+  ride.gate.position.set(x, 0, z);
+  ride.gate.rotation.y = Math.atan2(x - px, z - pz);
+}
+function advanceRide(dt) {
+  const r = ride,
+    pressed = [...held.values()];
+  const input = (name, k, a) => Number(!!(pressed.includes(name) || keys[k] || keys[a]));
+  const gas = input('go', 'w', 'arrowup') - input('reverse', 's', 'arrowdown');
+  const steer = input('left', 'a', 'arrowleft') - input('right', 'd', 'arrowright');
+  const brake = keys[' '] || pressed.includes('brake');
+  const target = brake ? 0 : gas > 0 ? 6 : gas < 0 ? -3 : 0;
+  const accel = brake ? 17 : gas ? 5 : 2.2;
+  r.speed += clamp(target - r.speed, -accel * dt, accel * dt);
+  r.turn = mix(r.turn, steer, 1 - Math.exp(-dt * 12));
+  r.yaw += r.turn * dt * 1.48 * (r.speed < -0.1 ? -1 : 1);
+  const p = rover.position,
+    x0 = p.x,
+    z0 = p.z;
+  p.x = clamp(p.x - Math.sin(r.yaw) * r.speed * dt, -21, 21);
+  p.z = clamp(p.z - Math.cos(r.yaw) * r.speed * dt, -22, 21);
+  for (let [x, z, d] of [
+    [0, 15, 6.8],
+    [-7, -6, 4.8],
+    [6, -15, 3.4],
+  ]) {
+    let dx = p.x - x,
+      dz = p.z - z,
+      l = Math.hypot(dx, dz);
+    if (l < d) {
+      p.x = x + (dx * d) / l;
+      p.z = z + (dz * d) / l;
+    }
+  }
+  const dist = Math.hypot(x0 - p.x, z0 - p.z);
+  if (dist < Math.abs(r.speed) * dt * 0.2) r.speed = 0;
+  r.travel += dist;
+  if (r.travel > 2 && r.course < road.length) show('driveHint', false);
+  if (r.course < road.length && p.distanceTo(r.gate.position) < 2.75) {
+    note(640 + 75 * r.course);
+    r.course++;
+    setGate();
+  }
+  hum(Math.abs(r.speed) * 0.016);
+}
+function paintRide() {
+  let r = ride,
+    p = rover.position,
+    forward = V(-Math.sin(r.yaw), 0, -Math.cos(r.yaw));
+  r.driver.visible = !r.first;
+  rover.rotation.y = r.yaw - Math.PI / 2;
+  let bounce = Math.sin(r.travel * 3) * Math.min(0.05, Math.abs(r.speed) * 0.01);
+  rover.position.y = bounce;
+  cam.position.copy(p).addScaledVector(forward, r.first ? -0.16 : portrait ? -7.3 : -6.7);
+  cam.position.y += r.first ? 2.13 : 3.94;
+  if (r.first) cam.position.addScaledVector(V(Math.cos(r.yaw), 0, -Math.sin(r.yaw)), 0.44);
+  cam.rotation.set(r.first ? -0.22 : portrait ? -0.39 : -0.41, r.yaw, -r.turn * r.speed * 0.005);
+  cam.projectionMatrix.elements[8] = cam.projectionMatrix.elements[9] = 0;
+  skyball.position.copy(cam.position);
+  r.star.rotation.y = clock * 2;
+  let delta = r.gate.position.clone().sub(p),
+    angle = Math.atan2(-delta.x, -delta.z) - r.yaw;
+  $('bearing').style.transform = 'rotate(' + -angle + 'rad)';
+  show('bearing', r.course < road.length);
+  $('route').textContent =
+    r.course === road.length
+      ? '6 / 6 · Free drive'
+      : 'Gate ' + (r.course + 1) + ' / 6 · ' + Math.round(delta.length()) + ' m';
+  $('velocity').textContent = (r.speed < 0 ? 'R ' : '') + Math.round(Math.abs(r.speed) * 3.6) + ' km/h';
+  gpu.render(scene, cam);
+}
+$('viewRide').onclick = () => {
+  ride.first = !ride.first;
+  $('viewRide').textContent = ride.first ? 'Chase view' : 'Driver view';
+};
+$('exitRide').onclick = () => {
+  let quick = ride.quick;
+  rover.remove(ride.driver);
+  scene.remove(ride.gate);
+  ride = null;
+  parkRover();
+  hum(0);
+  releasePedals();
+  clearMotion();
+  mode = 'walk';
+  if (quick) {
+    quickRide = false;
+    $('start').innerHTML = 'Begin mission ' + icon('arrow');
+    home();
+  } else {
+    sync();
+    entry('buggy', visited === 2 ? 'Head back' : 'Next discovery');
+  }
+};
+if (quickRide) $('start').innerHTML = 'Drive Moon buggy ' + icon('arrow');
+window.addEventListener('blur', releasePedals);
 
 </script>
 </body>

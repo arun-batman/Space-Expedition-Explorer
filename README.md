@@ -5,6 +5,8 @@
 Take a first-person flight to the Moon or Mars. Kip can guide your walk, or you can take over and explore. Collect three sparks in free fall, brake on descent, suit up and visit three landmarks on each world. Both trips together fill a 13-entry field journal. Every discovery links to NASA.
 
 ## Controls
+ 
+[Drive the Moon buggy](https://arun-batman.github.io/Space-Expedition-Explorer/#buggy) or choose **Drive buggy** at Lunar Wheels. Hold GO and steer through six gates. Use R to reverse and Brake to stop. On a keyboard use WASD or arrows, Space to brake, C to change view and Escape to park. Parking returns you to the buggy stop during a mission.
 
 - Phone or tablet — drag on the left to move and on the right to look. Walk with Kip keeps guiding you between cards, through all three sparks and back from the surface. Move or tap Pause Kip to take over. Tap Follow Kip or the gold star to resume.
 - Computer — use WASD or the arrow keys, drag to look, E to follow and Space to jump or brake.
@@ -29,6 +31,7 @@ The [source ZIP](./Space-Expedition-Explorer.zip) includes the individual files.
 | vista.js | Title illustration, guide portrait and icons |
 | models.js | Procedural 3D environments and objects |
 | flight.js | Launch camera, orbital flight and instruments |
+| buggy.js | Moon buggy controls, cameras and gate course |
 | play.js | Game loop, input, journal, audio and mission flow |
 | refs.js | NASA sources for the 13 entries |
 | trip_test.py | UI playthrough for each route |
