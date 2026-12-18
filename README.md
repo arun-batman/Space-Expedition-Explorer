@@ -6,7 +6,7 @@ Take a first-person flight to the Moon or Mars. Kip can guide your walk, or you 
 
 ## Controls
 
-- Phone or tablet — drag on the left to move and on the right to look. Tap the gold star or the button at the bottom to follow the route. Start moving to take over.
+- Phone or tablet — drag on the left to move and on the right to look. Walk with Kip keeps guiding you between cards, through all three sparks and back from the surface. Move or tap Pause Kip to take over. Tap Follow Kip or the gold star to resume.
 - Computer — use WASD or the arrow keys, drag to look, E to follow and Space to jump or brake.
 - In free fall, look up or down while moving to change height. On the surface, visit the landmarks in any order.
 - Pause to open the journal. Progress is saved in this browser when storage is available.

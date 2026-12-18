@@ -2750,6 +2750,7 @@ $('panel').onclick = (e) => {
   dismiss();
   if (a === 'close') return;
   if (a === 'explore') {
+    guided = follow = false;
     pos.z = 6;
     heading = Math.PI;
     return;
@@ -2760,8 +2761,7 @@ $('panel').onclick = (e) => {
     return;
   }
   if (a === 'begin') {
-    guided = true;
-    assist();
+    assist(true);
     return;
   }
   if (a === 'manual') {
@@ -2784,7 +2784,7 @@ let goalTime = 0;
 function goal(k, name, task, x, y, z, stopX, stopZ, stopY = 1.67) {
   goalTime = clock;
   step = k;
-  follow = guided && k !== 'board' && k !== 'spark' && stage !== 'field';
+  follow = guided;
   mode = 'walk';
   helpTime = 0;
   objective = { name, task, point: V(x, y, z), stop: V(stopX, stopY, stopZ) };
@@ -2811,15 +2811,7 @@ function goal(k, name, task, x, y, z, stopX, stopZ, stopY = 1.67) {
   pal.position.copy(pos).add(V(0.7, 0.1, -2).applyAxisAngle(V(0, 1, 0), heading));
 }
 function actionText() {
-  $('action').innerHTML = follow
-    ? 'Stop moving ' + icon('pause')
-    : (flying
-        ? 'Float to spark'
-        : stage === 'dock'
-          ? 'Walk to rocket'
-          : step === 'back'
-            ? 'Return to ship'
-            : 'Go to ' + objective.name) + icon('arrow');
+  $('action').innerHTML = follow ? 'Pause Kip ' + icon('pause') : 'Follow Kip ' + icon('arrow');
 }
 function start(quick = false) {
   audio();
@@ -2835,6 +2827,7 @@ function start(quick = false) {
       );
     }
   }
+  if (!quick) guided = false;
   dest = '';
   sites = [];
   collect = visited = flown = 0;
@@ -2860,7 +2853,7 @@ function start(quick = false) {
     'intro',
     '<div class="row">' +
       kip +
-      '<small>Meet your guide</small></div><h2>I’m Kip, your guide!</h2><p>I can lead you to each gold star. Take over anytime by moving, or tap the gold button to start following again.</p>' +
+      '<small>Meet your guide</small></div><h2>I’m Kip, your guide!</h2><p>I’ll lead you through the ship, collect sparks with you and guide you across the surface. Move to take over. Tap Follow Kip to rejoin me.</p>' +
       button('Walk with Kip', 'begin') +
       '<button class="entry" style="justify-content:center" data-go="manual">I’ll walk on my own</button>',
   );
@@ -3121,16 +3114,15 @@ function movie(dt) {
     sync();
   }
 }
-function assist() {
+function assist(enabled = !follow) {
   if (mode !== 'walk' || modal) return;
-  follow = !follow;
-  guided = follow;
+  guided = follow = enabled;
   clearMotion();
   actionText();
   note(follow ? 675 : 320);
   helpTime = 0;
 }
-$('action').onclick = assist;
+$('action').onclick = () => assist();
 $('target').onclick = () => {
   if (!follow) assist();
 };
@@ -3363,18 +3355,32 @@ function paint() {
     let { point, stop, name } = objective;
     let v = point.clone().sub(p),
       range = v.length();
-    let destPos = v
-      .clone()
-      .normalize()
-      .multiplyScalar(clamp(range * 0.4, 1.6, 2.45))
-      .add(p);
-    destPos.y = p.y + 0.108 * Math.sin(clock * 2.8) + 0.12;
-    destPos.addScaledVector(V(1, 0, 0).applyQuaternion(cam.quaternion), portrait ? -0.64 : -1.26);
-    pal.scale.setScalar(portrait ? 0.64 : 0.79);
-    pal.position.lerp(destPos, 0.19);
+    // Keep Kip ahead and to the side, clear of the star even in narrow portrait views.
+    if (follow) {
+      const depth = clamp(range * 0.65, 1.08, 2.35);
+      const halfHeight = depth * Math.tan((cam.fov * Math.PI) / 360);
+      const side = Math.min(halfHeight * cam.aspect * 0.65, 1.21);
+      const bob = Math.sin(clock * 3.4) * 0.055;
+      pal.position
+        .set(-side, halfHeight * (portrait ? -0.13 : 0.08) + bob, -depth)
+        .applyQuaternion(cam.quaternion)
+        .add(p);
+      pal.scale.setScalar(Math.min(0.84, side * 1.04, halfHeight * 0.66));
+      pal.visible = !modal;
+    } else {
+      const destPos = v
+        .clone()
+        .normalize()
+        .multiplyScalar(clamp(range * 0.4, 1.6, 2.45))
+        .add(p);
+      destPos.y = p.y + 0.108 * Math.sin(clock * 2.8) + 0.12;
+      destPos.addScaledVector(V(1, 0, 0).applyQuaternion(cam.quaternion), portrait ? -0.64 : -1.26);
+      pal.scale.setScalar(portrait ? 0.64 : 0.79);
+      pal.position.lerp(destPos, 0.19);
+      pal.visible =
+        !modal && range > 2.35 && v.clone().normalize().dot(cam.getWorldDirection(V())) > 0.38;
+    }
     pal.lookAt(p);
-    pal.visible =
-      !modal && !follow && range > 2.35 && v.clone().normalize().dot(cam.getWorldDirection(V())) > 0.38;
     marker.visible = stage === 'field' && visited < 3 && !modal;
     marker.rotation.y = clock * 1.45;
     if (token) token.rotation.y = clock * 2;
@@ -3406,13 +3412,20 @@ function paint() {
 let prev = 0;
 function frame(ms) {
   requestAnimationFrame(frame);
-  let dt = clamp((ms - prev) * 0.001, 0, mode === 'film' ? 0.24 : 0.065);
+  let dt = clamp((ms - prev) * 0.001, 0, mode === 'film' || follow ? 0.24 : 0.065);
   prev = ms;
   if (mode === 'title' || document.hidden) return;
   clock += dt;
   if (mode === 'film') movie(dt);
-  else if (!modal) move(dt);
-  else if (modal === 'learn' && clock < aimTime && objective)
+  else if (!modal) {
+    // Keep guided travel at walking pace on slower devices without skipping collisions.
+    let remaining = dt;
+    while (remaining > 0 && !modal && mode === 'walk') {
+      const slice = Math.min(remaining, 0.04);
+      move(slice);
+      remaining -= slice;
+    }
+  } else if (modal === 'learn' && clock < aimTime && objective)
     turnTo(
       objective.point
         .clone()
